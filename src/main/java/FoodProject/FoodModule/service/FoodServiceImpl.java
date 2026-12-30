@@ -74,18 +74,17 @@ public class FoodServiceImpl implements FoodApi {
             }
             food.setCategoryId(request.getCategoryId());
         }
-
         food.setName(request.getName());
         food.setPrice(request.getPrice());
         food.setDescription(request.getDescription());
         food.setImageUrl(request.getImageUrl());
-
         if(request.getAvailable() != null){
             food.setAvailable(request.getAvailable());
         }
            Food  updatedfood = foodRepository.save(food);
            return toDto(updatedfood);
         }
+
         public void deleteFood(Long id){
             foodRepository.findById(id).orElseThrow(() ->
                     new ResponseStatusException(HttpStatus.NOT_FOUND,"id for this food not found"));

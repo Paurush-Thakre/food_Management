@@ -16,10 +16,6 @@ public class FoodController {
     @Autowired
     private FoodApi foodService;
 
-    @PostMapping
-    public ResponseEntity<FoodDto>  addFood(@Valid @RequestBody FoodRequest req){
-        return new ResponseEntity<>(foodService.addFood(req), HttpStatus.CREATED);
-    }
     @GetMapping
     public List<FoodDto> getAllFoods(){
          return foodService.getAllFoods();
@@ -32,6 +28,7 @@ public class FoodController {
     public FoodDto getFoodById(@PathVariable Long id){
         return foodService.getFoodById(id);
     }
+    //only admin access methods
     @PutMapping("/{id}")
     public FoodDto updateFood(@PathVariable  Long id,@Valid @RequestBody FoodRequest request){
           return foodService.updateFood(id,request);
@@ -41,6 +38,8 @@ public class FoodController {
         foodService.deleteFood(id);
         return ResponseEntity.noContent().build();
     }
-
-
+    @PostMapping
+    public ResponseEntity<FoodDto>  addFood(@Valid @RequestBody FoodRequest req){
+        return new ResponseEntity<>(foodService.addFood(req), HttpStatus.CREATED);
+    }
 }

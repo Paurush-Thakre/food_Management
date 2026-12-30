@@ -1,5 +1,8 @@
 package FoodProject.categoryModule.controller;
 
+import FoodProject.categoryModule.api.CategoryApi;
+import FoodProject.categoryModule.api.CategoryDto;
+import FoodProject.categoryModule.dto.CategoryRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
