@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class FoodRequest {
+public class    FoodRequest {
 
     @NotBlank(message = "Food name is required")
     private String name;
